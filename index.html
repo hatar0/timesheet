@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Табель рабочего времени</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><b id="logo"></b>Табель рабочего времени<span id="local"></span></div>
+<nav></nav></div></header>
+<main class="wrap">
+<div id="warning" role="alert"></div>
+<section>
+<div class="bar"><h1>Состав подразделения <small id="count"></small></h1>
+<button id="demo">Демоданные</button><button class="primary" id="add">Добавить сотрудника</button></div>
+<div class="card">
+<div class="tools"><label class="search"><input type="search" id="search" placeholder="Поиск по ФИО или должности" aria-label="Поиск"></label>
+<select id="status" aria-label="Статус сотрудника"><option>Все статусы</option><option>Работает</option><option>Уволен</option><option>Ожидает приёма</option></select>
+<span class="push muted" id="found"></span></div>
+<div class="scroll"><table class="staff"><thead><tr><th>Сотрудник</th><th>Должность</th><th>Ставка</th><th>График на неделю</th><th>Отпуск</th><th>Статус</th><th></th></tr></thead><tbody id="people"></tbody></table></div>
+</div>
+<p class="legend"><i></i>Рабочий день <i class="off"></i>Выходной <span class="push">График указан с понедельника по воскресенье</span></p>
+</section>
+<section hidden id="department"></section>
+<section hidden>
+<div class="bar"><h1>База табелей</h1><button id="multi" class="primary">Скачать выбранные</button></div>
+<div class="card scroll"><table><thead><tr><th>Выбор</th><th>Месяц</th><th>Период</th><th>Сохранён</th><th>Сотрудников</th><th>Действия</th></tr></thead><tbody id="archive"></tbody></table></div>
+<div class="bar"><h2>Резервная копия состава и табелей</h2><button id="backup">Скачать JSON</button><label class="button">Восстановить из JSON<input type="file" id="restore" accept=".json" hidden></label></div>
+</section>
+<section hidden id="external"></section>
+<section hidden><h1>Помощь</h1><article class="card">
+<h2>1. Состав подразделения</h2>
+<p>Программа заполняет табель по недельному графику и считает часы. Для тренировки загрузите демоданные. Кнопка заменит состав после подтверждения. Сохранённые табели останутся в базе.</p>
+<p>Нажмите «Добавить сотрудника» или карандаш в конце строки. Укажите ФИО, должность, положительную ставку и дату приёма. Для увольнения заполните дату последнего рабочего дня. Вне срока работы клетки останутся пустыми. Статус в списке определяется на сегодня.</p>
+<p>Введите время для каждого дня или В для выходного. Указывайте фактические часы с учётом ставки. Отпуска задавайте на расчётный год, например 10.05-23.05, 29.09-04.10. Обе границы входят в отпуск, включая выходные. Каждый год обновляйте список. Переход через Новый год разделите на два периода.</p>
+<h2>2. Табель подразделения</h2>
+<p>Выберите месяц, год и период. Нажмите «Сформировать по расписанию». Повторное формирование заменяет ручные правки. Вверху ячейки вводите время, внизу — код. Ф означает работу, В — выходной, О — отпуск. Для отсутствия без работы оставьте часы пустыми. Другие буквы, например Б, учитываются отдельно. В и пустые клетки в статистику не входят.</p>
+<p>7,05 — семь часов пять минут, 7.3 — семь часов тридцать минут. Допускаются точка и запятая. При ошибке 7,65 уточните исходные минуты. «Проверить» сравнивает имеющиеся итоги с расчётом. Исправьте указанные дни и нажмите «Рассчитать итоги». В режиме 1–15 учитываются только первые 15 дней. Прокрутите таблицу вправо для просмотра итогов.</p>
+<h2>3. База табелей</h2>
+<p>«Сохранить» создаёт отдельную копию. В базе можно просмотреть её, открыть для правки, скачать или удалить. Отметьте несколько строк для выгрузки одной книги. Перед сменой браузера или переходом с локальной версии скачайте JSON. При восстановлении он заменит текущий состав и базу. Если хранилище недоступно, скачайте копию до закрытия страницы.</p>
+<h2>4. Обработка Excel</h2>
+<p>Выберите XLS или XLSX по образцу из учебного комплекта. Проверьте период и исходные итоги до пересчёта. Изменение периода перечитывает файл. Если шаблон не распознан, проверьте расположение дней и пар строк на первом листе. Исправьте данные, пересчитайте и скачайте новую книгу. Исходник останется на диске. Оформление может измениться.</p>
+<h2>5. Помощь и 6. О программе</h2><p>Здесь собраны правила ввода. В последнем разделе указаны сведения об авторе и технологиях.</p>
+</article></section>
+<section hidden><h1>О программе</h1><article class="card about"><div>
+<h2>Автоматизация учёта рабочего времени сотрудников подразделения</h2><p>Курсовая работа. Формирование, расчёт и проверка табелей в браузере.</p>
+
+<p>HTML5, CSS3, JavaScript, LocalStorage, SheetJS CE 0.20.3</p>2026 г.</div></article></section>
+</main>
+<dialog id="editor"><form id="employee">
+<div class="bar"><h2></h2><button type="button" class="close" aria-label="Закрыть">×</button></div>
+<div class="fields">
+<label>ФИО<input name="name" required maxlength="120"></label>
+<label>Должность<input name="position" required maxlength="100"></label>
+<label>Ставка<input name="rate" required></label>
+<label>Дата приёма<input name="start" type="date" required></label>
+<label>Дата увольнения<input name="end" type="date"></label></div>
+<h3>Расписание на неделю</h3><div id="week"></div>
+<p class="muted">Укажите часы и минуты (7,30) или В для выходного дня.</p>
+<label>Отпуска в расчётном году<input name="vacations" placeholder="10.05-23.05, 05.10-18.10"></label>
+<p id="error" role="alert"></p>
+<div class="actions"><button type="button" class="close">Отмена</button><button class="primary">Сохранить</button></div>
+</form></dialog>
+<dialog id="preview"><div class="bar"><h2></h2><button class="close">Закрыть</button></div><div class="view"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script src="xlsx.full.min.js"></script>
+<script src="calculations.js"></script>
+<script src="excel.js"></script>
+<script src="storage.js"></script>
+<script src="employees.js"></script>
+<script src="timesheet.js"></script>
+<script src="app.js"></script>
+</body></html>
+
+

@@ -1,0 +1,5 @@
+SheetJS Community Edition 0.20.3, разработчик SheetJS.
+Лицензия Apache 2.0 приведена в файле SheetJS-LICENSE.txt.
+Источник: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
+Файл из архива: package/dist/xlsx.full.min.js
+SHA-256: CC015130AA8521E7F088F88898EBA949CCDCBFB38DF0BD129B44B7273C3A6F41
